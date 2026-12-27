@@ -1,454 +1,189 @@
 <!DOCTYPE html>
+<!-- hallmark 主题：极简产品风。主色 #c2410c，辅色 #1a7f37，底 #faf7f2，字 #222，圆角 8px，无阴影无渐变 -->
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>广西砂糖橘 3元一斤 10斤起 产地直发新鲜现摘 - 砂糖橘产地直供</title>
-<meta name="description" content="广西砂糖橘，3元一斤，10斤起，产地直发，现摘现发，皮薄多汁，坏果包赔。10斤/20斤/30斤可选。">
+<title>广西砂糖橘 3元一斤 10斤起卖</title>
+<meta name="description" content="广西砂糖橘，3元一斤，10斤起卖，有10斤礼盒装。加微信或打电话下单。">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;background:#f3e3cf;color:#241a12;font-size:15px;line-height:1.5}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#ece7df;color:#222;font-size:15px;line-height:1.6}
   img{display:block;width:100%;height:100%;object-fit:cover}
   button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit}
-  .page{max-width:480px;margin:0 auto;background:linear-gradient(180deg,#fff8ee 0,#fdf0dd 420px,#fbf3e7 100%);min-height:100vh;position:relative;box-shadow:0 0 24px rgba(0,0,0,.08);padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-  .topbar{position:sticky;top:0;z-index:50;height:52px;background:rgba(255,251,244,.96);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #eee}
-  .topbar .brand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
-  .brand .mark{width:26px;height:26px;border-radius:7px;background:#f26d1d;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;font-weight:700}
-  .topbar .shop-tag{font-size:12px;color:#1a7f37;border:1px solid #bfe3cc;background:#f2faf4;padding:2px 8px;border-radius:4px;font-weight:500}
-  .topbar .tel-btn{font-size:13px;color:#1a7f37;font-weight:600;padding:6px 2px;text-decoration:none;white-space:nowrap}
-  .gallery{position:relative;background:#fff;aspect-ratio:1/1;overflow:hidden;border-radius:0 0 24px 24px;box-shadow:0 10px 28px rgba(146,84,20,.16)}
-  .gallery::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,transparent,rgba(43,20,4,.62));pointer-events:none;z-index:1}
-  .slide img.focus-flesh{object-position:50% 58%}
-  .hero-copy{position:absolute;left:18px;right:64px;bottom:38px;z-index:3;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45);pointer-events:none}
-  .hero-kicker{font-size:12px;font-weight:700;letter-spacing:.18em;color:#ffd9a8}
-  .hero-title{font-size:30px;line-height:1.18;font-weight:800;letter-spacing:.01em;margin-top:5px}
-  .hero-sub{font-size:13.5px;font-weight:600;margin-top:7px;color:#fff3e2}
-  .slides{display:flex;height:100%;transition:transform .35s ease}
+  .page{max-width:480px;margin:0 auto;background:#faf7f2;min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .topbar{position:sticky;top:0;z-index:50;background:#faf7f2;border-bottom:1px solid #e5ded2;display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+  .topbar b{font-size:16px}
+  .topbar a{color:#1a7f37;text-decoration:none;font-size:14px;font-weight:600}
+  .gallery{position:relative;aspect-ratio:1/1;overflow:hidden;background:#f3ecdf}
+  .slides{display:flex;height:100%;transition:transform .3s ease}
   .slide{flex:0 0 100%;height:100%}
-  .gallery .badge{position:absolute;left:14px;top:14px;background:linear-gradient(90deg,#f26d1d,#e8501a);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;z-index:3;box-shadow:0 4px 14px rgba(190,80,10,.35)}
-  .gallery .counter{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:2px 9px;border-radius:10px;z-index:2}
-  .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:5px;z-index:2}
-  .dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.55);transition:all .25s}
-  .dots i.on{width:16px;background:#f26d1d}
-  .card{background:#fff;margin:12px;border-radius:18px;box-shadow:0 6px 22px rgba(146,84,20,.08);overflow:hidden}
-  .price-block{padding:14px 14px 4px}
-  .price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .price{color:#e4393c;font-size:34px;font-weight:700;line-height:1}
-  .price small{font-size:17px;font-weight:600}
-  .price-origin{color:#999;font-size:14px;text-decoration:line-through}
-  .price-tag{background:#fdf0ec;color:#e4393c;font-size:12px;padding:2px 7px;border-radius:4px;font-weight:500}
-  .sold{margin-left:auto;color:#999;font-size:12px}
-  .title{padding:10px 16px 0;font-size:19px;font-weight:750;line-height:1.42;letter-spacing:.01em}
-  .title .hl{color:#f26d1d}
-  .subtitle{padding:8px 16px 0;color:#6f5b49;font-size:14px;line-height:1.65}
-  .points{display:flex;gap:8px;flex-wrap:wrap;padding:14px 16px 14px}
-  .points span{font-size:13px;font-weight:650;color:#9a4a08;background:#fff1df;border:1px solid #ffe0bd;padding:6px 10px;border-radius:999px;display:flex;align-items:center;gap:5px}
-  .points span::before{content:"✓";color:#1a7f37;font-weight:700;font-size:13px}
-  .row{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#fff}
-  .row + .row{border-top:1px solid #f2f2f2}
-  .row .lab{flex:0 0 44px;color:#999;font-size:13px}
-  .row .val{flex:1;font-size:14px;color:#1a1a1a}
-  .row .val small{display:block;color:#999;font-size:12px;margin-top:2px}
-  .row .arrow{color:#ccc;font-size:16px}
-  .svc{display:flex;gap:16px;flex-wrap:wrap}
-  .svc span{font-size:13px;color:#333}
-  .svc b{color:#1a7f37;font-weight:600}
-  .sec-title{padding:18px 16px 12px;font-size:17px;font-weight:750;display:flex;align-items:center;gap:8px}
-  .sec-title::before{content:"";width:3px;height:15px;background:#f26d1d;border-radius:2px}
-  .sec-title .more{margin-left:auto;font-size:12px;color:#999;font-weight:400}
-  .specs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0 14px}
-  .spec{border:1px solid #ead9c4;border-radius:14px;padding:13px 6px;text-align:center;background:#fff;position:relative}
-  .spec .w{font-size:16px;font-weight:600}
-  .spec .p{font-size:13px;color:#e4393c;margin-top:2px;font-weight:600}
-  .spec .per{font-size:11px;color:#999;margin-top:1px}
-  .spec.on{border-color:#f26d1d;background:linear-gradient(180deg,#fff7ec,#ffeedd);box-shadow:inset 0 0 0 1px #f26d1d,0 6px 16px rgba(242,109,29,.14)}
-  .spec .rec{position:absolute;top:-8px;right:8px;background:#e4393c;color:#fff;font-size:10px;padding:1px 6px;border-radius:3px}
-  .qty-row{display:flex;align-items:center;justify-content:space-between;padding:14px}
-  .qty-row .lab{font-size:14px}
-  .qty-row .lab small{color:#999;font-size:12px;margin-left:6px}
-  .stepper{display:flex;align-items:center;border:1px solid #e3e3e3;border-radius:6px;overflow:hidden}
-  .stepper button{width:34px;height:34px;font-size:18px;background:#fafafa;color:#333}
-  .stepper button:active{background:#f0f0f0}
-  .stepper input{width:44px;height:34px;border:none;border-left:1px solid #eee;border-right:1px solid #eee;text-align:center;font-size:15px;outline:none}
-  .shop{display:flex;align-items:center;gap:12px;padding:14px}
-  .shop .logo{width:44px;height:44px;border-radius:8px;background:#1a7f37;color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 44px}
-  .shop .info{flex:1;min-width:0}
-  .shop .name{font-size:15px;font-weight:600}
-  .shop .meta{font-size:12px;color:#999;margin-top:2px}
-  .shop .meta b{color:#f26d1d}
-  .shop .enter{border:1px solid #f26d1d;color:#f26d1d;font-size:13px;padding:6px 14px;border-radius:16px}
-  .rate-head{display:flex;align-items:center;gap:10px;padding:14px 14px 6px}
-  .rate-head .score{font-size:22px;font-weight:700;color:#e4393c}
-  .stars{color:#f5a623;font-size:14px;letter-spacing:2px}
-  .rate-head .cnt{color:#999;font-size:12px}
-  .review{padding:12px 14px;border-top:1px solid #f5f5f5}
-  .review .who{display:flex;align-items:center;gap:8px;font-size:13px;color:#666}
-  .review .avatar{width:26px;height:26px;border-radius:50%;background:#fde8d7;color:#c25e10;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600}
-  .review .txt{font-size:14px;margin-top:7px;line-height:1.6}
-  .review .meta{font-size:12px;color:#bbb;margin-top:5px}
-  .detail-img{aspect-ratio:4/3;background:#eee;margin:2px 14px 0;border-radius:16px;overflow:hidden}
-  .detail-cap{padding:14px 18px 22px}
-  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;color:#f26d1d;margin-bottom:6px}
-  .detail-cap h3{font-size:17.5px;font-weight:750;margin-bottom:6px}
-  .detail-cap p{font-size:14px;color:#62544a;line-height:1.75}
-  table.params{width:100%;border-collapse:collapse;font-size:13.5px}
-  table.params td{padding:10px 14px;border-top:1px solid #f2f2f2;vertical-align:top}
-  table.params td:first-child{width:96px;color:#999}
-  .faq{padding:0 14px 8px}
-  .faq h4{font-size:14px;font-weight:600;margin:12px 0 4px}
-  .faq p{font-size:13.5px;color:#555;line-height:1.65}
-  .contact{display:flex;gap:16px;align-items:center;margin:2px 14px 16px;padding:16px;background:linear-gradient(135deg,#f1faf2,#fff4e3);border:1px solid #e7efdc;border-radius:16px}
-  .contact .qr{width:148px;height:148px;flex:0 0 148px;border:1px solid #eee;border-radius:10px;overflow:hidden;background:#fff}
-  .contact .qr img{object-fit:contain}
-  .contact .cinfo{flex:1;min-width:0}
-  .contact .ct{font-size:16px;font-weight:700;color:#1a7f37}
-  .contact .cs{font-size:13px;color:#666;line-height:1.65;margin-top:6px}
-  .contact .phone{display:inline-block;margin-top:10px;font-size:15px;font-weight:700;color:#e4393c;text-decoration:none}
-  .sheet .qr-box{text-align:center;padding:6px 0 2px}
-  .sheet .qr-box img{width:208px;height:208px;object-fit:contain;margin:0 auto;border:1px solid #eee;border-radius:12px}
-  .sheet .qr-box .qt{font-size:15px;font-weight:700;color:#1a7f37;margin-top:12px}
-  .sheet .qr-box .qs{font-size:13px;color:#666;line-height:1.65;margin-top:5px}
-  .sheet .qr-box .phone{display:inline-block;margin-top:8px;font-size:16px;font-weight:700;color:#e4393c;text-decoration:none}
-  .foot-note{padding:16px 14px 22px;color:#bbb;font-size:11.5px;line-height:1.7;text-align:center}
-  .buybar{box-shadow:0 -8px 28px rgba(120,66,12,.14);position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:60;background:#fff;border-top:1px solid #eee;display:flex;align-items:stretch;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
-  .buybar .icon-btn{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;color:#555;position:relative}
-  .buybar .icon-btn svg{width:21px;height:21px}
-  .buybar a.icon-btn{text-decoration:none}
-  .buybar .actions{flex:1;display:flex;border-radius:22px;overflow:hidden}
-  .buybar .add{flex:1;background:#eaf7ee;color:#147a34;border:none;font-size:15px;font-weight:600;height:44px;text-decoration:none;display:flex;align-items:center;justify-content:center}
-  .buybar .buy{flex:1;background:linear-gradient(90deg,#f26d1d,#e4393c);color:#fff;font-size:15px;font-weight:600;height:44px}
-  .buybar .add:active,.buybar .buy:active{filter:brightness(.94)}
-  .mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .25s}
+  .slide.box img{object-fit:contain;padding:32px}
+  .counter{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:2px 8px;border-radius:8px}
+  section{padding:20px 16px;border-bottom:1px solid #e5ded2}
+  .price{font-size:30px;font-weight:700;color:#c2410c;line-height:1.2}
+  .price small{font-size:15px;font-weight:600}
+  .price-note{color:#555;font-size:14px;margin-top:4px}
+  h1{font-size:19px;line-height:1.45;margin-top:12px}
+  .desc{color:#444;margin-top:8px}
+  h2{font-size:16px;margin-bottom:12px}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .spec{border:1px solid #d8d0c2;border-radius:8px;padding:12px;text-align:left;background:#fff}
+  .spec .w{font-weight:600;font-size:15px}
+  .spec .p{color:#c2410c;font-weight:700;margin-top:2px}
+  .spec.on{border-color:#c2410c;box-shadow:inset 0 0 0 1px #c2410c}
+  .qty{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+  .stepper{display:flex;align-items:center;border:1px solid #d8d0c2;border-radius:8px;overflow:hidden;background:#fff}
+  .stepper button{width:36px;height:36px;font-size:18px}
+  .stepper input{width:44px;height:36px;border:none;border-left:1px solid #e5ded2;border-right:1px solid #e5ded2;text-align:center;font-size:15px;outline:none}
+  .photo{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#f3ecdf;margin-bottom:12px}
+  .photo.box img{object-fit:contain;padding:16px}
+  p+p{margin-top:8px}
+  .muted{color:#666;font-size:14px}
+  ul{padding-left:20px}
+  li{margin-top:4px}
+  .contact{display:flex;gap:16px;align-items:center}
+  .qr{width:140px;height:140px;flex:0 0 140px;background:#fff;border:1px solid #e5ded2;border-radius:8px;overflow:hidden}
+  .qr img{object-fit:contain}
+  .phone{display:inline-block;margin-top:8px;color:#c2410c;font-weight:700;font-size:17px;text-decoration:none}
+  .foot{padding:16px;color:#999;font-size:12px;text-align:center}
+  .buybar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;background:#fff;border-top:1px solid #e5ded2;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:60}
+  .buybar a,.buybar button{flex:1;height:44px;border-radius:8px;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .buybar a{border:1px solid #1a7f37;color:#1a7f37}
+  .buybar button{background:#1a7f37;color:#fff}
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
   .mask.show{opacity:1;pointer-events:auto}
-  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;z-index:90;background:#fff;border-radius:14px 14px 0 0;transition:transform .3s ease;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
+  .sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;background:#fff;border-radius:8px 8px 0 0;z-index:90;padding:20px 16px calc(20px + env(safe-area-inset-bottom));transition:transform .25s ease;max-height:88vh;overflow-y:auto}
   .sheet.show{transform:translate(-50%,0)}
-  .sheet .head{display:flex;gap:12px;align-items:center}
-  .sheet .thumb{width:76px;height:76px;border-radius:8px;overflow:hidden;flex:0 0 76px}
-  .sheet .head .p{color:#e4393c;font-size:22px;font-weight:700}
-  .sheet .head .p small{font-size:13px}
-  .sheet .head .s{color:#999;font-size:12.5px;margin-top:3px}
-  .sheet .close{margin-left:auto;align-self:flex-start;font-size:20px;color:#999;padding:2px 6px}
-  .sheet h4{font-size:14px;font-weight:600;margin:18px 0 10px}
-  .sheet .specs{padding:0}
-  .sheet .qty-row{padding:16px 0 4px}
-  .field{margin-top:12px}
-  .field label{display:block;font-size:13px;color:#666;margin-bottom:6px}
-  .field input,.field textarea{width:100%;border:1px solid #e3e3e3;border-radius:8px;padding:11px 12px;font-size:15px;font-family:inherit;outline:none;background:#fafafa}
-  .field input:focus,.field textarea:focus{border-color:#f26d1d;background:#fff}
-  .field textarea{resize:none;height:64px}
-  .sheet .total{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 12px;padding-top:14px;border-top:1px solid #f2f2f2;font-size:14px}
-  .sheet .total b{color:#e4393c;font-size:22px}
-  .sheet .submit{width:100%;height:48px;border-radius:24px;color:#fff;font-size:16px;font-weight:600;background:linear-gradient(90deg,#f26d1d,#e4393c)}
-  .sheet .tip{text-align:center;color:#999;font-size:12px;margin-top:10px}
-  .toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.95);z-index:120;background:rgba(0,0,0,.78);color:#fff;font-size:14px;padding:12px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:all .22s;max-width:82vw;text-align:center;line-height:1.55}
-  .toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-
-  .taste-stats{display:grid;grid-template-columns:repeat(3,1fr);margin:0 16px 18px;padding:15px 6px;background:linear-gradient(135deg,#fff6e8,#ffe9cf);border:1px solid #ffe0ba;border-radius:16px}
-  .taste-stats div{text-align:center;padding:0 6px}
-  .taste-stats div+div{border-left:1px solid rgba(214,138,54,.28)}
-  .taste-stats b{display:block;font-size:21px;line-height:1.1;color:#d95304;font-weight:800}
-  .taste-stats span{display:block;font-size:12px;color:#8a6a4d;margin-top:5px;font-weight:600}
-  .story{padding:0 14px 18px}
-  .story-img{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#eee}
-  .story-img img{object-position:50% 42%}
-  .story-intro{font-size:14px;color:#62544a;line-height:1.75;padding:14px 4px 2px}
-  .steps{display:grid;gap:10px;margin-top:14px}
-  .step{display:flex;gap:13px;align-items:flex-start;background:#fffaf2;border:1px solid #f7e3c8;border-radius:15px;padding:14px}
-  .step .no{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ff9a3d,#ec5a12);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 13px rgba(236,90,18,.28)}
-  .step h4{font-size:15px;font-weight:750;margin:1px 0 3px}
-  .step p{font-size:13px;color:#756355;line-height:1.6}
-  .review .txt{color:#3d3129}
-
-  .poster-slide{position:relative;height:100%;overflow:hidden;background:radial-gradient(115% 85% at 50% -5%,#ffc15e 0,#f68a1e 38%,#e0520d 68%,#a82f04 100%)}
-  .poster-slide::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;border:44px solid rgba(255,255,255,.10);top:-150px;right:-120px}
-  .poster-slide::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,214,150,.20);bottom:-90px;left:-70px}
-  .poster-tag{position:absolute;top:56px;left:0;right:0;z-index:2;text-align:center;color:#fff;font-size:13px;font-weight:800;letter-spacing:.34em;text-indent:.34em;text-shadow:0 2px 12px rgba(120,40,0,.45)}
-  .poster-slide img{position:relative;z-index:1;object-fit:contain;padding:80px 30px 108px;filter:drop-shadow(0 24px 24px rgba(80,20,0,.38))}
-  .gift{margin:2px 14px 16px;border-radius:18px;color:#fff;padding:20px 18px 18px;position:relative;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#f68a1e 0,#dd4c0c 55%,#9e2a05 100%)}
-  .gift::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;border:34px solid rgba(255,255,255,.10);top:-120px;right:-90px}
-  .gift .g-kicker{font-size:11px;font-weight:800;letter-spacing:.26em;color:#ffd9a8;position:relative;z-index:1}
-  .gift h3{font-size:23px;font-weight:800;margin-top:6px;position:relative;z-index:1}
-  .gift p{font-size:13.5px;line-height:1.65;color:#ffeedd;margin-top:7px;position:relative;z-index:1}
-  .gift img{height:auto;width:80%;margin:10px auto 4px;position:relative;z-index:1;filter:drop-shadow(0 18px 20px rgba(80,20,0,.38))}
-  .gift-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;position:relative;z-index:1}
-  .gift-price{font-size:15px;font-weight:700}.gift-price b{font-size:26px;font-weight:800}
-  .gift-btn{background:#fff;color:#c93a08;font-size:15px;font-weight:800;padding:11px 20px;border-radius:999px;box-shadow:0 8px 20px rgba(80,20,0,.28)}
-  .detail-img.gift-panel{background:radial-gradient(115% 95% at 50% 0%,#ffb03a,#e0520d 65%,#a82f04)}
-  .detail-img.gift-panel img{object-fit:contain;padding:20px 52px;filter:drop-shadow(0 16px 18px rgba(80,20,0,.35))}
-  .sheet .thumb{background:#fff1df}
-  .sheet .thumb img{object-fit:contain;padding:4px}
-  @media (min-width:768px){.page{margin:24px auto;border-radius:16px;overflow:hidden}.topbar{border-radius:16px 16px 0 0}}
+  .sheet .head{display:flex;justify-content:space-between;align-items:flex-start}
+  .sheet .total{font-size:15px}
+  .sheet .total b{color:#c2410c;font-size:22px}
+  .sheet .close{font-size:20px;color:#888;padding:0 4px}
+  .sheet .qr{width:200px;height:200px;margin:16px auto 8px}
+  .sheet .center{text-align:center}
+  @media (min-width:768px){.page{margin:24px auto}}
 </style>
 </head>
 <body>
 <div class="page">
-  <header class="topbar">
-    <div class="brand"><span class="mark">橘</span>砂糖橘产地直供<span class="shop-tag">产地直发</span></div>
-    <a class="tel-btn" href="tel:19214473236">电话咨询</a>
-  </header>
+  <header class="topbar"><b>广西砂糖橘</b><a href="tel:19214473236">打电话问</a></header>
 
-  <section class="gallery" id="gallery">
-    <span class="badge">当季现摘 · 礼盒装</span>
+  <div class="gallery" id="gallery">
     <div class="slides" id="slides">
-      <div class="slide"><div class="poster-slide"><div class="poster-tag">自提礼盒 · 送礼有面</div><img src="assets/gift-box.png" alt="砂糖橘红色自提礼盒大号"></div></div>
-      <div class="slide"><img class="focus-flesh" src="assets/peeled-plate.jpg" alt="砂糖橘剥开果肉特写"></div>
-      <div class="slide"><img src="assets/orchard-tree.jpg" alt="果园砂糖橘带水珠特写"></div>
+      <div class="slide box"><img src="assets/gift-box.png" alt="砂糖橘红色自提礼盒"></div>
+      <div class="slide"><img src="assets/peeled-plate.jpg" alt="剥开的砂糖橘"></div>
+      <div class="slide"><img src="assets/orchard-tree.jpg" alt="树上的砂糖橘，带水珠"></div>
     </div>
-    <div class="hero-copy">
-      <div class="hero-kicker">广西产地 · 现摘现发</div>
-      <div class="hero-title">一箱甜，送到心坎里</div>
-      <div class="hero-sub">10斤礼盒装 ¥30 · 剥开一口爆汁</div>
-    </div>
-    <div class="dots" id="dots"></div>
     <span class="counter" id="counter">1/3</span>
+  </div>
+
+  <section>
+    <div class="price">¥30<small> 起</small></div>
+    <div class="price-note">3元一斤，10斤起卖</div>
+    <h1>广西砂糖橘，现摘现发</h1>
+    <p class="desc">皮薄，手剥就行，果肉甜、汁多。自己吃买散装，送人有礼盒装，价格一样，都是3元一斤。</p>
   </section>
 
-  <section class="card">
-    <div class="price-block">
-      <div class="price-row">
-        <span class="price"><small>¥</small><span id="priceNow">30</span></span>
-        <span class="price-tag">3元/斤 · 10斤起</span>
-        <span class="sold">已售 2.3万+</span>
-      </div>
-    </div>
-    <h1 class="title"><span class="hl">【产地直发】</span>广西砂糖橘新鲜现摘 3元一斤10斤起 皮薄多汁当季水果</h1>
-    <p class="subtitle">在树上慢慢熟透才摘，不催熟、不打蜡。皮薄得轻轻一剥就开，果肉细嫩无渣，甜里带着清新的果香——一颗接一颗，根本停不下来。</p>
-    <div class="points"><span>甜度 18°+</span><span>皮薄易剥</span><span>多汁无渣</span><span>现摘现发</span></div>
-    <div class="taste-stats">
-      <div><b>18°+</b><span>平均甜度</span></div>
-      <div><b>48小时</b><span>内采摘发出</span></div>
-      <div><b>坏果包赔</b><span>拍照按比例赔</span></div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="row">
-      <span class="lab">服务</span>
-      <div class="val svc"><span><b>坏果包赔</b></span><span>48小时内发货</span><span>10斤起发</span></div>
-      <span class="arrow">›</span>
-    </div>
-    <div class="row">
-      <span class="lab">配送</span>
-      <div class="val">产地仓直发，预计 2–4 天送达<small>下单后 48 小时内采摘发出，偏远地区时效以物流为准</small></div>
-      <span class="arrow">›</span>
-    </div>
-  </section>
-
-  <section class="card" id="specCard">
-    <div class="sec-title">选择规格<span class="more" id="specSummary">已选：10斤装</span></div>
+  <section>
+    <h2>选规格</h2>
     <div class="specs" id="specs"></div>
-    <div class="qty-row">
-      <span class="lab">购买数量<small>每单限购 10 件</small></span>
+    <div class="qty">
+      <span>要几件</span>
       <div class="stepper">
-        <button id="qtyMinus" aria-label="减少">−</button>
-        <input id="qtyInput" type="number" value="1" min="1" max="10" inputmode="numeric">
-        <button id="qtyPlus" aria-label="增加">+</button>
+        <button id="minus" aria-label="减少">−</button>
+        <input id="qty" type="number" value="1" min="1" max="20" inputmode="numeric">
+        <button id="plus" aria-label="增加">+</button>
       </div>
     </div>
+    <p class="muted" style="margin-top:12px">运费多少看寄到哪里，加微信把地址发过来，我算好告诉你再付款。</p>
   </section>
 
-  <section class="card">
-    <div class="sec-title">礼盒装 · 送人有面</div>
-    <div class="gift">
-      <div class="g-kicker">红色自提礼盒 · 大号</div>
-      <h3>拎着就走，体面又实在</h3>
-      <p>走亲访友、过节送礼，一箱 10 斤装得满满当当。礼盒尺寸 33×16×25cm，三层加硬纸板，拎着稳、放着好看。</p>
-      <img src="assets/gift-box.png" alt="砂糖橘红色自提礼盒" loading="lazy">
-      <div class="gift-row">
-        <span class="gift-price">10斤礼盒装 <b>¥30</b></span>
-        <button class="gift-btn" id="giftBtn">微信订礼盒</button>
-      </div>
-    </div>
+  <section>
+    <h2>礼盒装</h2>
+    <div class="photo box"><img src="assets/gift-box.png" alt="红色自提礼盒" loading="lazy"></div>
+    <p>红色自提盒，大号的，能装10斤，盒子尺寸33×16×25厘米。上面有提手，拎着走方便。过节送亲戚朋友用这个，10斤30块。</p>
   </section>
 
-  <section class="card">
-    <div class="shop">
-      <div class="logo">橘</div>
-      <div class="info">
-        <div class="name">砂糖橘产地直供</div>
-        <div class="meta">广西产地店 · 评分 <b>4.9</b> · 发货 <b>4.9</b> · 售后 <b>4.9</b></div>
-      </div>
-      <button class="enter" id="enterShop">微信下单</button>
-    </div>
+  <section>
+    <h2>果子怎么样</h2>
+    <div class="photo"><img src="assets/peeled-plate.jpg" alt="剥开的砂糖橘果肉" loading="lazy"></div>
+    <p>果子不大，砂糖橘本来就是小个的。皮很薄，剥开就是图里这样。摘下来就发货，不在仓库里放很久。</p>
+    <p>收到先挑软的吃，硬一点的放两天会更甜。放阴凉地方就行，不用放冰箱。</p>
   </section>
 
-  <section class="card">
-    <div class="sec-title">从枝头，到你手里</div>
-    <div class="story">
-      <div class="story-img"><img src="assets/orchard-tree.jpg" alt="广西果园砂糖橘挂满枝头" loading="lazy"></div>
-      <p class="story-intro">广西昼夜温差大，砂糖橘在枝头一点点攒糖。等果皮转成透亮的橙、甜度够了，才一颗颗摘下来——你收到的，就是刚离开果园的样子。</p>
-      <div class="steps">
-        <div class="step"><span class="no">01</span><div><h4>人工采摘</h4><p>下单后才进园摘果，带叶保鲜，不进冷库久存。</p></div></div>
-        <div class="step"><span class="no">02</span><div><h4>三级分选</h4><p>按大小和品相逐颗挑，病果、裂果、青果不装箱。</p></div></div>
-        <div class="step"><span class="no">03</span><div><h4>产地直发</h4><p>泡沫网套加纸箱双层防护，从果园直接发到你家。</p></div></div>
-      </div>
-    </div>
+  <section>
+    <h2>怎么买</h2>
+    <ul>
+      <li>加下面微信，说要几斤、寄到哪里</li>
+      <li>我确认运费和总价，你再付款</li>
+      <li>付款后安排摘果发货，一般两三天到，远的地方慢一点</li>
+      <li>收到有坏的，拍照发微信，按坏的多少退钱，坏果不用寄回来</li>
+    </ul>
   </section>
 
-  <section class="card">
-    <div class="rate-head">
-      <span class="score">4.9</span><span class="stars">★★★★★</span>
-      <span class="cnt">买家评价 3,286 条 · 好评率 98%</span>
-    </div>
-    <div class="review">
-      <div class="who"><span class="avatar">王</span>王**玲<span class="stars" style="font-size:12px">★★★★★</span></div>
-      <p class="txt">皮真的薄，手一剥就开，甜度很高，孩子一口气吃了七八个。箱子里没有坏果，会回购。</p>
-      <div class="meta">10斤装 · 2026-12-20</div>
-    </div>
-    <div class="review">
-      <div class="who"><span class="avatar">李</span>李**强<span class="stars" style="font-size:12px">★★★★★</span></div>
-      <p class="txt">第三天到的，还带着叶子很新鲜。个头均匀，汁水足，比超市买的甜不少。</p>
-      <div class="meta">10斤装 · 2026-12-18</div>
-    </div>
-    <div class="review">
-      <div class="who"><span class="avatar">陈</span>陈**梅<span class="stars" style="font-size:12px">★★★★☆</span></div>
-      <p class="txt">买了20斤分给同事，大家都说好吃。有两个压坏的，拍照给客服马上就赔了，售后干脆。</p>
-      <div class="meta">20斤装 · 2026-12-15</div>
-    </div>
-  </section>
-
-  <section class="card">
-    <div class="sec-title">商品详情</div>
-    <div class="detail-img"><img src="assets/peeled-plate.jpg" alt="剥开的砂糖橘果肉" loading="lazy"></div>
-    <div class="detail-cap"><div class="eyebrow">口感 · TASTE</div><h3>皮薄如纸，咬下去全是汁</h3>
-      <p>砂糖橘果皮极薄，轻轻一剥整片脱落。果肉细嫩、化渣快，甜中带一点清新的果酸，老少皆宜。</p></div>
-    <div class="detail-img gift-panel"><img src="assets/gift-box.png" alt="砂糖橘红色自提礼盒" loading="lazy"></div>
-    <div class="detail-cap"><div class="eyebrow">分选 · SELECTION</div><h3>逐颗挑过，装进礼盒里</h3>
-      <p>采摘后按大小、品相三级分选，剔除病果裂果，再装进红色自提礼盒，送人自吃都体面。签收后发现坏果，拍照联系客服，按坏果比例赔付。</p></div>
-  </section>
-
-  <section class="card">
-    <div class="sec-title">规格参数</div>
-    <table class="params">
-      <tr><td>商品名称</td><td>广西砂糖橘</td></tr>
-      <tr><td>产地</td><td>广西（核心产区果园直发）</td></tr>
-      <tr><td>规格</td><td>10斤装 ¥30 / 10斤礼盒装 ¥30 / 20斤装 ¥60 / 30斤装 ¥90（3元/斤，10斤起）</td></tr>
-      <tr><td>礼盒</td><td>红色自提礼盒大号，33×16×25cm，装 10 斤</td></tr>
-      <tr><td>单果大小</td><td>约 35–55mm，中果为主</td></tr>
-      <tr><td>甜度</td><td>平均 18°+（批次略有差异）</td></tr>
-      <tr><td>保存方式</td><td>阴凉通风处保存，冷藏口感更佳</td></tr>
-      <tr><td>食用期限</td><td>收到后建议 7 天内食用完毕</td></tr>
-    </table>
-  </section>
-
-  <section class="card">
-    <div class="sec-title">售后说明</div>
-    <div class="faq">
-      <h4>收到坏果怎么办？</h4>
-      <p>签收后 48 小时内拍照联系客服，按坏果占整箱比例赔付，不用退回坏果。</p>
-      <h4>为什么个别果子偏酸？</h4>
-      <p>鲜果为自然成熟，同一箱甜度会有细微差异。放 1–2 天回糖后口感更甜。</p>
-      <h4>可以指定发货时间吗？</h4>
-      <p>下单时在备注里写明即可，我们会按备注安排采摘发货。</p>
-    </div>
-    <div class="sec-title" id="wechat">微信下单</div>
+  <section>
+    <h2>联系我</h2>
     <div class="contact">
-      <div class="qr"><img src="assets/wechat-qr.png" alt="微信二维码，扫码加微信下单" loading="lazy"></div>
-      <div class="cinfo">
-        <div class="ct">扫码加微信下单</div>
-        <div class="cs">微信：依旧是沐晴呀<br>长按识别二维码，备注「砂糖橘+规格」，确认价格与地址后发货。</div>
-        <a class="phone" href="tel:19214473236">电话：19214473236</a>
+      <div class="qr"><img src="assets/wechat-qr.png" alt="微信二维码" loading="lazy"></div>
+      <div>
+        <p>微信扫码加好友<br>微信名：依旧是沐晴呀</p>
+        <a class="phone" href="tel:19214473236">19214473236</a>
+        <p class="muted">打电话也可以</p>
       </div>
     </div>
-    <p class="foot-note">价格3元/斤、10斤起，下单前请加微信确认运费与地址；图片为柑橘类示意图，出处见仓库 CREDITS.md。<br>砂糖橘产地直供 · 产地直发</p>
   </section>
+
+  <p class="foot">果子照片是示意图，实际以收到的为准。</p>
 </div>
 
 <nav class="buybar">
-  <a class="icon-btn" href="tel:19214473236" aria-label="拨打电话">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.7"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-    电话
-  </a>
-  <div class="actions">
-    <a class="add" href="tel:19214473236">电话咨询</a>
-    <button class="buy" id="buyNow">微信下单</button>
-  </div>
+  <a href="tel:19214473236">打电话</a>
+  <button id="buyNow">加微信下单</button>
 </nav>
 
 <div class="mask" id="mask"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="微信下单">
+<div class="sheet" id="sheet" role="dialog" aria-label="加微信下单">
   <div class="head">
-    <div class="thumb"><img src="assets/gift-box.png" alt="砂糖橘礼盒"></div>
-    <div>
-      <div class="p"><small>¥</small><span id="sheetPrice">30</span></div>
-      <div class="s" id="sheetSpec">已选：10斤装 · 产地直发</div>
-    </div>
-    <button class="close" id="sheetClose" aria-label="关闭">✕</button>
+    <div class="total"><span id="sheetSpec">10斤装</span>，合计 <b>¥<span id="sheetTotal">30</span></b><br><span class="muted">运费微信里确认</span></div>
+    <button class="close" id="close" aria-label="关闭">✕</button>
   </div>
-  <h4>规格</h4>
-  <div class="specs" id="sheetSpecs"></div>
-  <div class="qty-row">
-    <span class="lab">购买数量</span>
-    <div class="stepper">
-      <button id="sheetMinus" aria-label="减少">−</button>
-      <input id="sheetQty" type="number" value="1" min="1" max="10" inputmode="numeric">
-      <button id="sheetPlus" aria-label="增加">+</button>
-    </div>
-  </div>
-  <div class="total"><span>合计</span><b>¥<span id="sheetTotal">30</span></b></div>
-  <div class="qr-box">
-    <img src="assets/wechat-qr.png" alt="微信二维码，扫码加微信下单">
-    <div class="qt">扫码加微信下单</div>
-    <div class="qs">微信：依旧是沐晴呀<br>长按识别二维码，把规格和收货地址发给客服确认。</div>
-    <a class="phone" href="tel:19214473236">电话：19214473236</a>
-  </div>
+  <div class="qr"><img src="assets/wechat-qr.png" alt="微信二维码"></div>
+  <p class="center">扫码加微信，把规格和地址发过来<br>微信名：依旧是沐晴呀</p>
+  <p class="center"><a class="phone" href="tel:19214473236">19214473236</a></p>
 </div>
-
-<div class="toast" id="toast"></div>
 
 <script>
   var SPECS=[
-    {id:'10',label:'10斤装',jin:10,price:30,rec:'起步'},
-    {id:'20',label:'20斤装',jin:20,price:60,rec:'热卖'},
-    {id:'30',label:'30斤装',jin:30,price:90},
-    {id:'gift',label:'10斤礼盒装',jin:10,price:30,rec:'送礼'}
+    {id:'10',label:'10斤装',price:30},
+    {id:'gift',label:'10斤礼盒装',price:30},
+    {id:'20',label:'20斤装',price:60},
+    {id:'30',label:'30斤装',price:90}
   ];
   var state={spec:SPECS[0],qty:1};
   function $(id){return document.getElementById(id)}
-  function money(n){return (Math.round(n*10)/10).toString()}
-  var toastTimer;
-  function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2200)}
-  function renderSpecs(container){
-    container.innerHTML='';
+  function render(){
+    var box=$('specs');box.innerHTML='';
     SPECS.forEach(function(s){
       var b=document.createElement('button');
       b.className='spec'+(s.id===state.spec.id?' on':'');
-      b.innerHTML=(s.rec?'<span class="rec">'+s.rec+'</span>':'')+'<div class="w">'+s.label+'</div><div class="p">¥'+money(s.price)+'</div><div class="per">¥'+money(s.price/s.jin)+'/斤</div>';
-      b.onclick=function(){state.spec=s;sync()};
-      container.appendChild(b);
+      b.innerHTML='<div class="w">'+s.label+'</div><div class="p">¥'+s.price+'</div>';
+      b.onclick=function(){state.spec=s;render()};
+      box.appendChild(b);
     });
+    $('qty').value=state.qty;
+    $('sheetSpec').textContent=state.spec.label+' × '+state.qty;
+    $('sheetTotal').textContent=state.spec.price*state.qty;
   }
-  function sync(){
-    renderSpecs($('specs'));renderSpecs($('sheetSpecs'));
-    $('priceNow').textContent=money(state.spec.price);
-    $('specSummary').textContent='已选：'+state.spec.label;
-    $('sheetPrice').textContent=money(state.spec.price);
-    $('sheetSpec').textContent='已选：'+state.spec.label+' · 3元/斤 · 产地直发';
-    $('qtyInput').value=state.qty;$('sheetQty').value=state.qty;
-    $('sheetTotal').textContent=money(state.spec.price*state.qty);
-  }
-  function setQty(n){state.qty=Math.max(1,Math.min(10,parseInt(n,10)||1));sync()}
-  $('qtyMinus').onclick=function(){setQty(state.qty-1)};
-  $('qtyPlus').onclick=function(){setQty(state.qty+1)};
-  $('sheetMinus').onclick=function(){setQty(state.qty-1)};
-  $('sheetPlus').onclick=function(){setQty(state.qty+1)};
-  $('qtyInput').onchange=function(){setQty(this.value)};
-  $('sheetQty').onchange=function(){setQty(this.value)};
-  $('enterShop').onclick=function(){openSheet()};
-  $('giftBtn').onclick=function(){state.spec=SPECS[3];sync();openSheet()};
-  function openSheet(){$('mask').classList.add('show');$('sheet').classList.add('show')}
-  function closeSheet(){$('mask').classList.remove('show');$('sheet').classList.remove('show')}
-  $('buyNow').onclick=openSheet;$('mask').onclick=closeSheet;$('sheetClose').onclick=closeSheet;
-  var slides=$('slides'),total=slides.children.length,idx=0,dots=$('dots');
-  for(var i=0;i<total;i++){var d=document.createElement('i');if(i===0)d.className='on';dots.appendChild(d)}
-  function go(n){
-    idx=(n+total)%total;
-    slides.style.transform='translateX(-'+(idx*100)+'%)';
-    $('counter').textContent=(idx+1)+'/'+total;
-    for(var j=0;j<total;j++)dots.children[j].className=(j===idx?'on':'');
-  }
-  var startX=null,gal=$('gallery');
+  function setQty(n){state.qty=Math.max(1,Math.min(20,parseInt(n,10)||1));render()}
+  $('minus').onclick=function(){setQty(state.qty-1)};
+  $('plus').onclick=function(){setQty(state.qty+1)};
+  $('qty').onchange=function(){setQty(this.value)};
+  $('buyNow').onclick=function(){$('mask').classList.add('show');$('sheet').classList.add('show')};
+  function close(){$('mask').classList.remove('show');$('sheet').classList.remove('show')}
+  $('mask').onclick=close;$('close').onclick=close;
+  var slides=$('slides'),total=slides.children.length,idx=0,startX=null;
+  function go(n){idx=(n+total)%total;slides.style.transform='translateX(-'+(idx*100)+'%)';$('counter').textContent=(idx+1)+'/'+total}
+  var gal=$('gallery');
   gal.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
   gal.addEventListener('touchend',function(e){
     if(startX===null)return;
@@ -456,8 +191,7 @@
     if(Math.abs(dx)>40)go(idx+(dx<0?1:-1));
     startX=null;
   },{passive:true});
-  setInterval(function(){if(!document.hidden)go(idx+1)},4500);
-  sync();
+  render();
 </script>
 </body>
 </html>
