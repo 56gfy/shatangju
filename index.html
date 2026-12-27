@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>砂糖橘 · 甜到心坎里｜现摘现发</title>
+<meta name="description" content="广西砂糖橘现摘现发，皮薄易剥、清甜多汁。5斤尝鲜装、10斤家庭装、20斤分享装，坏果包赔。">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --orange:#f97316; --deep:#c2410c; --amber:#fbbf24; --cream:#fff7ea;
+    --ink:#431407; --soft:#7c4a2d; --leaf:#3f7d2c; --card:#ffffff;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;line-height:1.6}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* 顶部导航 */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,247,234,.88);backdrop-filter:blur(10px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;letter-spacing:.02em}
+  .logo .dot{width:38px;height:38px;border-radius:50% 50% 50% 12px;background:radial-gradient(circle at 32% 30%,#fdba74,var(--orange) 62%,var(--deep));position:relative;flex:none}
+  .logo .dot::after{content:"";position:absolute;top:-7px;right:2px;width:16px;height:10px;background:var(--leaf);border-radius:100% 4px 100% 4px;transform:rotate(-18deg)}
+  .nav nav{display:flex;gap:26px;font-weight:700;color:var(--soft)}
+  .nav nav a:hover{color:var(--deep)}
+  .cart-btn{border:0;cursor:pointer;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:11px 20px;border-radius:999px}
+  .cart-btn b{background:var(--amber);color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px}
+
+  /* 头图 */
+  .hero{position:relative;padding:52px 0 70px;background:
+    radial-gradient(560px 380px at 88% -6%,rgba(251,191,36,.55),transparent 65%),
+    radial-gradient(700px 500px at -12% 30%,rgba(249,115,22,.28),transparent 65%),
+    linear-gradient(180deg,#fff1d6,var(--cream))}
+  .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:44px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid #fed7aa;color:var(--deep);font-weight:800;padding:7px 16px;border-radius:999px;font-size:15px}
+  .badge i{width:9px;height:9px;border-radius:50%;background:var(--leaf);flex:none}
+  h1{font-size:clamp(46px,7.2vw,84px);line-height:1.08;font-weight:900;margin:20px 0 8px;letter-spacing:.01em}
+  h1 .hl{color:var(--orange);position:relative;white-space:nowrap}
+  h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:14px;background:rgba(251,191,36,.55);border-radius:999px;z-index:-1}
+  .hero p.lead{font-size:clamp(18px,2.4vw,23px);color:var(--soft);max-width:30em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0 26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-weight:900;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-main{background:linear-gradient(135deg,#fb923c,var(--orange) 55%,var(--deep));color:#fff;font-size:20px;padding:17px 34px;box-shadow:0 14px 30px rgba(249,115,22,.38)}
+  .btn-main:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--deep);font-size:18px;padding:16px 28px;border:2px solid #fed7aa}
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+  .hero-stats div b{display:block;font-size:30px;color:var(--deep);line-height:1.1}
+  .hero-stats div span{color:var(--soft);font-size:14px;font-weight:700}
+  .hero-img{position:relative}
+  .hero-img .main{width:100%;height:560px;object-fit:cover;border-radius:46% 54% 52% 48%/38% 42% 58% 62%;box-shadow:0 30px 60px rgba(194,65,12,.30)}
+  .hero-img .float{position:absolute;left:-26px;bottom:34px;width:196px;height:238px;object-fit:cover;border-radius:120px 120px 28px 28px;border:8px solid #fff;box-shadow:0 20px 40px rgba(67,20,7,.28);transform:rotate(-5deg)}
+  .price-tag{position:absolute;top:26px;right:2px;background:var(--deep);color:#fff;border-radius:50%;width:118px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 16px 32px rgba(194,65,12,.4);text-align:center}
+  .price-tag small{font-size:13px;opacity:.85;font-weight:700}
+  .price-tag b{font-size:30px;line-height:1}
+  .price-tag span{font-size:13px;font-weight:700}
+
+  /* 跑马灯 */
+  .marquee{background:var(--ink);color:#ffedd5;overflow:hidden;padding:13px 0;transform:rotate(-1.1deg) scale(1.02)}
+  .marquee-track{display:flex;gap:44px;white-space:nowrap;font-weight:800;font-size:17px;animation:scroll 26s linear infinite;width:max-content}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  section{padding:78px 0 10px}
+  .sec-head{max-width:720px;margin-bottom:40px}
+  .sec-head .kicker{color:var(--orange);font-weight:900;letter-spacing:.22em;font-size:14px}
+  .sec-head h2{font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1.15;margin:8px 0 10px}
+  .sec-head p{color:var(--soft);font-size:18px}
+
+  /* 卖点：错落排布 */
+  .points{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  .point{background:var(--card);border-radius:34px;padding:30px 30px 26px;box-shadow:0 12px 32px rgba(194,65,12,.09)}
+  .point .ico{font-size:38px;line-height:1}
+  .point h3{font-size:24px;margin:14px 0 6px}
+  .point p{color:var(--soft);font-size:16px}
+  .p1{grid-column:1/6}.p2{grid-column:6/10;margin-top:36px}.p3{grid-column:10/13;margin-top:10px}
+  .p4{grid-column:1/5;margin-top:-8px}.p5{grid-column:5/9}.p6{grid-column:9/13;margin-top:28px}
+  .point.hot{background:linear-gradient(145deg,#fb923c,var(--deep));color:#fff}
+  .point.hot p{color:#ffedd5}
+
+  /* 产地故事 */
+  .story{display:grid;grid-template-columns:.92fr 1.08fr;gap:46px;align-items:center}
+  .story-imgs{position:relative;min-height:520px}
+  .story-imgs .a{position:absolute;inset:0 18% 12% 0;width:82%;height:88%;object-fit:cover;border-radius:38px 140px 38px 38px}
+  .story-imgs .b{position:absolute;right:0;bottom:0;width:52%;height:56%;object-fit:cover;border-radius:140px 38px 38px 38px;border:8px solid var(--cream)}
+  .story ul{list-style:none;margin-top:22px;display:grid;gap:14px}
+  .story li{display:flex;gap:12px;font-size:17px}
+  .story li b{color:var(--deep)}
+  .story li .tick{flex:none;width:26px;height:26px;border-radius:50%;background:#dcfce7;color:var(--leaf);display:grid;place-items:center;font-weight:900;margin-top:2px}
+
+  /* 规格价格 */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+  .plan{background:#fff;border-radius:38px;overflow:hidden;box-shadow:0 16px 40px rgba(194,65,12,.12);border:3px solid transparent;transition:transform .18s ease,border-color .18s ease}
+  .plan:hover{transform:translateY(-6px)}
+  .plan.selected{border-color:var(--orange)}
+  .plan:nth-child(2){margin-top:-26px}
+  .plan img{width:100%;height:240px;object-fit:cover}
+  .plan-body{padding:26px 28px 30px}
+  .plan .tag{display:inline-block;background:#ffedd5;color:var(--deep);font-weight:900;font-size:13px;padding:4px 13px;border-radius:999px}
+  .plan h3{font-size:27px;margin:12px 0 4px}
+  .plan .desc{color:var(--soft);font-size:15px;min-height:48px}
+  .plan .price{display:flex;align-items:baseline;gap:10px;margin:14px 0 4px}
+  .plan .price b{font-size:44px;color:var(--deep);line-height:1}
+  .plan .price s{color:#b08968;font-size:17px}
+  .plan .unit{color:var(--soft);font-size:14px;font-weight:700}
+  .qty{display:flex;align-items:center;gap:14px;margin:18px 0}
+  .qty button{width:40px;height:40px;border-radius:50%;border:2px solid #fed7aa;background:#fff7ea;font-size:20px;font-weight:900;cursor:pointer;color:var(--deep)}
+  .qty output{font-size:20px;font-weight:900;min-width:26px;text-align:center}
+  .plan .buy{width:100%;justify-content:center;background:linear-gradient(135deg,#fb923c,var(--deep));color:#fff;font-size:18px;padding:15px}
+  .plan .ship{margin-top:12px;text-align:center;color:var(--leaf);font-weight:800;font-size:14px}
+
+  /* 评价 */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .review{background:#fff;border-radius:30px 30px 30px 8px;padding:28px;box-shadow:0 12px 30px rgba(194,65,12,.09)}
+  .review:nth-child(2){transform:translateY(26px) rotate(.6deg)}
+  .review:nth-child(3){transform:rotate(-.6deg)}
+  .stars{color:var(--amber);font-size:19px;letter-spacing:3px}
+  .review p{font-size:17px;margin:12px 0 18px}
+  .review .who{display:flex;align-items:center;gap:12px}
+  .review .ava{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;font-size:18px}
+  .review .who b{display:block;line-height:1.25}
+  .review .who span{color:var(--soft);font-size:13px}
+
+  /* 下单区 */
+  .order{margin:90px 0 0;background:linear-gradient(150deg,#7c2d12,var(--deep) 45%,var(--orange));border-radius:52px 52px 0 0;color:#fff;padding:64px 0 54px;position:relative;overflow:hidden}
+  .order::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(251,191,36,.22);top:-260px;right:-120px}
+  .order-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;position:relative}
+  .order h2{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.15}
+  .order .sub{color:#ffedd5;font-size:18px;margin-top:12px;max-width:26em}
+  .order form{background:#fff;color:var(--ink);border-radius:34px;padding:30px;display:grid;gap:14px}
+  .order label{font-weight:800;font-size:15px}
+  .order input,.order select,.order textarea{width:100%;border:2px solid #fed7aa;border-radius:16px;padding:13px 15px;font:inherit;font-size:16px;background:#fffaf2}
+  .order input:focus,.order select:focus,.order textarea:focus{outline:3px solid rgba(249,115,22,.35);border-color:var(--orange)}
+  .order .total{display:flex;justify-content:space-between;align-items:baseline;font-weight:800}
+  .order .total b{font-size:34px;color:var(--deep)}
+  .order .submit{justify-content:center;background:linear-gradient(135deg,#fb923c,var(--deep));color:#fff;font-size:19px;padding:16px}
+  .order .note{font-size:13px;color:var(--soft);text-align:center}
+  footer{background:#431407;color:#fed7aa;padding:34px 0 110px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:15px}
+  .foot b{color:#fff;font-size:19px}
+  .credits{margin-top:16px;font-size:12px;color:#c98a5e}
+
+  /* 手机底部购买条 */
+  .sticky-buy{display:none;position:fixed;left:14px;right:14px;bottom:14px;z-index:60;background:rgba(67,20,7,.94);color:#fff;border-radius:999px;padding:10px 10px 10px 24px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+  .sticky-buy b{font-size:21px}
+  .sticky-buy small{display:block;color:#fed7aa;font-weight:700}
+  .sticky-buy a{background:linear-gradient(135deg,#fb923c,var(--orange));color:#fff;font-weight:900;padding:14px 28px;border-radius:999px}
+
+  .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:800;padding:14px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:0 16px 36px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media(max-width:900px){
+    .nav nav{display:none}
+    .hero{padding-top:30px}
+    .hero-grid,.story,.order-grid{grid-template-columns:1fr}
+    .hero-img .main{height:420px}
+    .hero-img .float{width:140px;height:172px;left:2px}
+    .points{grid-template-columns:1fr 1fr}
+    .p1,.p2,.p3,.p4,.p5,.p6{grid-column:auto;margin-top:0}
+    .plans,.reviews{grid-template-columns:1fr}
+    .plan:nth-child(2){margin-top:0}
+    .review:nth-child(2){transform:none}
+    .story-imgs{min-height:420px}
+    .sticky-buy{display:flex}
+    section{padding-top:56px}
+  }
+  @media(max-width:560px){
+    .points{grid-template-columns:1fr}
+    .hero-stats{gap:22px}
+    .price-tag{width:96px;height:96px}
+    .price-tag b{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span>甜心砂糖橘</a>
+    <nav>
+      <a href="#why">为什么甜</a>
+      <a href="#origin">产地</a>
+      <a href="#plans">规格价格</a>
+      <a href="#reviews">买家评价</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" type="button">购物车<b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 头图 -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i>当季现摘 · 产地直发 · 坏果包赔</span>
+        <h1>一口下去，<br><span class="hl">甜到心坎里</span></h1>
+        <p class="lead">广西砂糖橘，皮薄得能透光，轻轻一剥就开。果肉细嫩无渣，甜度拉满，一颗接一颗根本停不下来。</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#plans">立即选购 ↓</a>
+          <a class="btn btn-ghost" href="#origin">看看果园</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>18°+</b><span>平均甜度</span></div>
+          <div><b>48小时</b><span>采摘到发货</span></div>
+          <div><b>坏果包赔</b><span>拍照即赔付</span></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img class="main" src="assets/hero-pile.jpg" alt="带绿叶的新鲜砂糖橘堆满画面">
+        <img class="float" src="assets/peeled-plate.jpg" alt="剥开的砂糖橘果肉饱满多汁">
+        <div class="price-tag"><small>尝鲜价</small><b>¥29.9</b><span>5斤包邮</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- 卖点 -->
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WHY SO SWEET</div>
+        <h2>为什么我们的橘子<br>格外甜？</h2>
+        <p>不是催熟的甜，是阳光和时间慢慢攒出来的甜。</p>
+      </div>
+      <div class="points">
+        <article class="point p1 hot">
+          <div class="ico">🍊</div>
+          <h3>甜度 18° 起</h3>
+          <p>昼夜温差大的山地果园，糖分攒得足。吃一颗，嘴里全是蜜香，酸味几乎感觉不到。</p>
+        </article>
+        <article class="point p2">
+          <div class="ico">🌿</div>
+          <h3>皮薄易剥</h3>
+          <p>果皮薄而软，老人小孩都能轻松剥开，不脏手、不溅汁，追剧时一颗接一颗。</p>
+        </article>
+        <article class="point p3">
+          <div class="ico">💧</div>
+          <h3>多汁无渣</h3>
+          <p>囊衣细嫩，咬下去汁水直接爆开，嚼完不剩渣，口感像在喝鲜榨橘汁。</p>
+        </article>
+        <article class="point p4">
+          <div class="ico">🌳</div>
+          <h3>树上自然熟</h3>
+          <p>不打蜡、不催熟，果子在树上挂到全黄才摘，摘下来就是最好吃的时候。</p>
+        </article>
+        <article class="point p5">
+          <div class="ico">📦</div>
+          <h3>现摘现发</h3>
+          <p>下单后才进园采摘，逐个挑选、套网套装箱，48 小时内发出，叶子都还新鲜。</p>
+        </article>
+        <article class="point p6">
+          <div class="ico">🛡️</div>
+          <h3>坏果包赔</h3>
+          <p>运输中磕碰、变质的果子，拍照发给客服，按颗赔付，不用退货、不用扯皮。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产地 -->
+  <section id="origin">
+    <div class="wrap story">
+      <div class="story-imgs">
+        <img class="a" src="assets/orchard-tree.jpg" alt="果园里挂满成熟砂糖橘的橘子树">
+        <img class="b" src="assets/leaves-warm.jpg" alt="阳光下带绿叶的砂糖橘特写">
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <div class="kicker">FROM THE ORCHARD</div>
+          <h2>广西山地果园，<br>一棵树一年的等待</h2>
+          <p>砂糖橘最怕冷、也最喜光。我们的果园在广西丘陵向阳坡上，红壤透气、雨水充沛，果子从开花到成熟，要在树上挂满大半年。</p>
+        </div>
+        <ul>
+          <li><span class="tick">✓</span><span><b>人工采摘：</b>一果一剪，保留果蒂和鲜叶，锁住水分。</span></li>
+          <li><span class="tick">✓</span><span><b>三级分选：</b>按果径分级发货，大小均匀，不拿小果凑数。</span></li>
+          <li><span class="tick">✓</span><span><b>产地直达：</b>没有中间商倒手，从枝头到你家，少走好几站。</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 规格价格 -->
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">CHOOSE YOURS</div>
+        <h2>三种规格，总有一箱适合你</h2>
+        <p>全部包邮，偏远地区下单前先问客服。价格为展示价，下单时以客服确认为准。</p>
+      </div>
+      <div class="plans" id="planList"></div>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">REAL REVIEWS</div>
+        <h2>吃过的人怎么说</h2>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“本来只想尝尝鲜，结果一晚上炫了半箱。皮是真的薄，甜得不齁，孩子自己就能剥。”</p>
+          <div class="who"><span class="ava" style="background:#f97316">琳</span><span><b>小琳</b><span>广东 · 10斤家庭装</span></span></div>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“给爸妈寄了一箱，他们说比超市买的甜多了，叶子都还是绿的。坏了两个，客服二话不说就赔了。”</p>
+          <div class="who"><span class="ava" style="background:#3f7d2c">强</span><span><b>阿强</b><span>湖南 · 20斤分享装</span></span></div>
+        </article>
+        <article class="review">
+          <div class="stars">★★★★★</div>
+          <p>“办公室拼单买的，同事一人抓一把，下午就见底了。已经回购第三次，坐等下一批。”</p>
+          <div class="who"><span class="ava" style="background:#c2410c">梅</span><span><b>梅子</b><span>浙江 · 10斤家庭装</span></span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下单 -->
+  <div class="order" id="order">
+    <div class="wrap order-grid">
+      <div>
+        <h2>趁新鲜，<br>把甜带回家</h2>
+        <p class="sub">砂糖橘的赏味期就这么几周。填好信息提交，客服会联系你确认规格、地址和付款方式，确认后再发货。</p>
+        <p class="sub" style="margin-top:22px;font-weight:800">客服微信 / 电话：下单后客服主动联系<br>发货时间：确认后 48 小时内现摘发出</p>
+      </div>
+      <form id="orderForm">
+        <div>
+          <label for="planSelect">选择规格</label>
+          <select id="planSelect"></select>
+        </div>
+        <div>
+          <label for="nameInput">收货人</label>
+          <input id="nameInput" required placeholder="你的名字">
+        </div>
+        <div>
+          <label for="phoneInput">手机号</label>
+          <input id="phoneInput" required inputmode="tel" placeholder="方便客服联系你">
+        </div>
+        <div>
+          <label for="addrInput">收货地址</label>
+          <textarea id="addrInput" required rows="2" placeholder="省 / 市 / 区 / 详细地址"></textarea>
+        </div>
+        <div class="total"><span>应付（包邮）</span><b id="totalPrice">¥29.9</b></div>
+        <button class="btn submit" type="submit">提交订单</button>
+        <p class="note">展示型页面：提交后不会真实扣款，客服确认后再付款。</p>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <span><b>甜心砂糖橘</b><br>广西山地果园 · 现摘现发 · 坏果包赔</span>
+      <span>规格：5斤尝鲜装 / 10斤家庭装 / 20斤分享装<br>保存：阴凉通风处，收到后尽快食用</span>
+    </div>
+    <p class="credits">图片来源：Pexels 免费图库（Nikita Belokhonov、Colin S.、Hanawasthere、Ivan S、Thirdman、Svitlana Shakalova），页面图片为柑橘类水果示意。</p>
+  </div>
+</footer>
+
+<div class="sticky-buy">
+  <span><small>砂糖橘 5斤包邮</small><b>¥29.9 起</b></span>
+  <a href="#plans">立即选购</a>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const plans = [
+    {id:'p5',  tag:'尝鲜首选', name:'5斤尝鲜装', desc:'一个人吃刚刚好，先尝尝今年的甜度。约 35–45 颗，中果。', price:29.9, was:39.9, img:'assets/wooden-tray.jpg', alt:'木盘里盛着新鲜砂糖橘'},
+    {id:'p10', tag:'卖得最好', name:'10斤家庭装', desc:'一家三口一周的量，老人孩子都爱吃。约 70–90 颗，中大果。', price:49.9, was:69.9, img:'assets/hero-pile.jpg', alt:'带绿叶的砂糖橘堆'},
+    {id:'p20', tag:'送礼划算', name:'20斤分享装', desc:'送亲戚、办公室拼单最划算，单斤价最低。约 140–180 颗。', price:89.9, was:129.9, img:'assets/plate-closeup.jpg', alt:'盘子里的砂糖橘与绿叶'}
+  ];
+  const qty = {p5:1, p10:1, p20:1};
+  let cart = 0, selected = 'p10';
+  const planList = document.getElementById('planList');
+  const planSelect = document.getElementById('planSelect');
+  const toast = document.getElementById('toast');
+  let toastTimer;
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 2600);
+  }
+  function money(n){ return '¥' + n.toFixed(1); }
+
+  function renderPlans(){
+    planList.innerHTML = plans.map(p => `
+      <article class="plan ${p.id===selected?'selected':''}" data-id="${p.id}">
+        <img src="${p.img}" alt="${p.alt}" loading="lazy">
+        <div class="plan-body">
+          <span class="tag">${p.tag}</span>
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="price"><b>${money(p.price)}</b><s>${money(p.was)}</s></div>
+          <div class="unit">包邮 · 坏果包赔</div>
+          <div class="qty">
+            <button type="button" data-act="minus" data-id="${p.id}" aria-label="减少数量">−</button>
+            <output>${qty[p.id]}</output>
+            <button type="button" data-act="plus" data-id="${p.id}" aria-label="增加数量">+</button>
+            <span class="unit">箱</span>
+          </div>
+          <button class="btn buy" type="button" data-act="buy" data-id="${p.id}">加入购物车 · ${money(p.price*qty[p.id])}</button>
+          <p class="ship">✓ 现摘现发 · 48小时内发出</p>
+        </div>
+      </article>`).join('');
+    planSelect.innerHTML = plans.map(p =>
+      `<option value="${p.id}" ${p.id===selected?'selected':''}>${p.name} — ${money(p.price)}（包邮）</option>`).join('');
+    const cur = plans.find(p=>p.id===selected);
+    document.getElementById('totalPrice').textContent = money(cur.price);
+  }
+
+  planList.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    const card = e.target.closest('.plan');
+    if(card){ selected = card.dataset.id; }
+    if(btn){
+      const id = btn.dataset.id;
+      if(btn.dataset.act==='plus') qty[id] = Math.min(20, qty[id]+1);
+      if(btn.dataset.act==='minus') qty[id] = Math.max(1, qty[id]-1);
+      if(btn.dataset.act==='buy'){
+        cart += qty[id];
+        document.getElementById('cartCount').textContent = cart;
+        const p = plans.find(x=>x.id===id);
+        showToast(`已加入购物车：${p.name} × ${qty[id]} 箱，去下方填信息下单吧`);
+        document.getElementById('order').scrollIntoView({behavior:'smooth'});
+      }
+    }
+    renderPlans();
+  });
+
+  planSelect.addEventListener('change', () => { selected = planSelect.value; renderPlans(); });
+
+  document.getElementById('cartBtn').addEventListener('click', () => {
+    showToast(cart ? `购物车里有 ${cart} 箱，去下方填信息完成下单` : '购物车还是空的，先挑一箱吧');
+    document.getElementById(cart ? 'order' : 'plans').scrollIntoView({behavior:'smooth'});
+  });
+
+  document.getElementById('orderForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const p = plans.find(x=>x.id===selected);
+    const name = document.getElementById('nameInput').value.trim();
+    showToast(`收到啦，${name}！${p.name} ${money(p.price)}，客服会联系你确认后发货 🍊`);
+    e.target.reset();
+    renderPlans();
+  });
+
+  const words = ['现摘现发','甜度18°+','皮薄易剥','坏果包赔','产地直发','多汁无渣','不打蜡不催熟'];
+  const track = document.getElementById('marqueeTrack');
+  const seq = words.map(w=>`<span>🍊 ${w}</span>`).join('');
+  track.innerHTML = seq + seq;
+
+  renderPlans();
+</script>
+</body>
+</html>
